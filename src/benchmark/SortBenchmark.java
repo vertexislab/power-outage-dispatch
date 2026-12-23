@@ -68,8 +68,10 @@ public class SortBenchmark {
     public static void main(String[] args) {
         // warm-up so the JVM has compiled both methods before measuring
         int[] warm = generate(2000);
-        medianMillis(SortBenchmark::insertionSort, warm, 3);
-        medianMillis(SortBenchmark::mergeSort, warm, 3);
+        for (int i = 0; i < 20; i++) {
+            medianMillis(SortBenchmark::insertionSort, warm, 3);
+            medianMillis(SortBenchmark::mergeSort, warm, 3);
+        }
 
         int[] sizes = {1000, 10000, 50000, 100000};
         int runs = 5;
@@ -83,3 +85,4 @@ public class SortBenchmark {
         System.out.println("(median of " + runs + " runs per cell, all outputs verified sorted)");
     }
 }
+
